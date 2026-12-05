@@ -152,3 +152,9 @@ jobs:
           sudo tail -200 /var/log/opkssh.log || true
         if: ${{ always() }}
         continue-on-error: true
+      - name: After script - apt
+        run: |
+          set -x
+          sudo apt-get update || true
+        if: ${{ always() }}
+        continue-on-error: true
